@@ -4,7 +4,7 @@
     "repo_full_name": "NousResearch/hermes-agent",
     "repo_url": "https://github.com/NousResearch/hermes-agent",
     "description": "The agent that grows with you",
-    "stars": 267018,
+    "stars": 267381,
     "prs": [
       {
         "title": "feat(deepseek): plumb V4 thinking + reasoning_effort via provider profile",
@@ -43,7 +43,7 @@
     "repo_full_name": "modelcontextprotocol/servers",
     "repo_url": "https://github.com/modelcontextprotocol/servers",
     "description": "Model Context Protocol Reference Servers",
-    "stars": 92354,
+    "stars": 92410,
     "prs": [
       {
         "title": "docs: Fix duplicate directory_tree tool entry in README.md",
@@ -58,7 +58,7 @@
     "repo_full_name": "wxt-dev/wxt",
     "repo_url": "https://github.com/wxt-dev/wxt",
     "description": "⚡ Next-gen Web Extension Framework",
-    "stars": 10803,
+    "stars": 10817,
     "prs": [
       {
         "title": "docs: Update manifest.md",
@@ -73,7 +73,7 @@
     "repo_full_name": "EstrellaXD/Auto_Bangumi",
     "repo_url": "https://github.com/EstrellaXD/Auto_Bangumi",
     "description": "AutoBangumi - 全自动追番工具",
-    "stars": 8341,
+    "stars": 8346,
     "prs": [
       {
         "title": "Update README.md",
@@ -103,7 +103,7 @@
     "repo_full_name": "amtoaer/bili-sync",
     "repo_url": "https://github.com/amtoaer/bili-sync",
     "description": "由 Rust & Tokio 驱动的哔哩哔哩同步工具",
-    "stars": 2679,
+    "stars": 2681,
     "prs": [
       {
         "title": "添加扫码登录功能",
