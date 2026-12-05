@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Screeps Assistant">
+  <defs>
+    <linearGradient id="sc-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#182330"/>
+      <stop offset="100%" stop-color="#0d141d"/>
+    </linearGradient>
+    <linearGradient id="sc-hex" x1="20" y1="18" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#sc-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#34d399" stroke-opacity="0.18" stroke-width="1.2"/>
+  <circle cx="32" cy="32" r="21" stroke="#34d399" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <circle cx="32" cy="32" r="14.5" stroke="#22d3ee" stroke-opacity="0.28" stroke-width="1.1"/>
+  <path d="M32 32 L46.8 21.2" stroke="#34d399" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="44" cy="23.2" r="2.2" fill="#34d399"/>
+  <path
+    d="M32 18.5 43.7 25.25v13.5L32 45.5 20.3 38.75v-13.5L32 18.5Z"
+    fill="#34d399"
+    fill-opacity="0.12"
+    stroke="url(#sc-hex)"
+    stroke-width="2"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M32 24.5 38.5 28.25v7.5L32 39.5l-6.5-3.75v-7.5L32 24.5Z"
+    fill="#fbbf24"
+    fill-opacity="0.9"
+  />
+</svg>

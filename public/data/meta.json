@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-10-29T02:53:46.944Z",
+  "generated_at": "2026-12-05T11:28:11.135Z",
   "source": "github-actions",
   "rate_limit": {
-    "remaining": 9,
-    "reset": 1793242484
+    "remaining": 4998,
+    "reset": 1796471355
   }
 }

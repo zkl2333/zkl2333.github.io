@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="EdgeDrop">
+  <defs>
+    <linearGradient id="ed-bg" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#272422"/>
+      <stop offset="100%" stop-color="#141312"/>
+    </linearGradient>
+    <linearGradient id="ed-cube" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ed-bg)"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1.2"/>
+  <g transform="translate(12, 12) scale(2.5)">
+    <path
+      d="M2.5 4.4 8 1.6l5.5 2.8v7.2L8 14.4l-5.5-2.8V4.4Z"
+      fill="#f59e0b"
+      fill-opacity="0.14"
+      stroke="url(#ed-cube)"
+      stroke-width="1.45"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M2.5 4.4 8 1.6l5.5 2.8L8 7.6 2.5 4.4Z"
+      fill="#fbbf24"
+      fill-opacity="0.22"
+    />
+    <path
+      d="M8 7.6v6.8M2.5 4.4 8 7.6l5.5-3.2"
+      stroke="url(#ed-cube)"
+      stroke-width="1.35"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>

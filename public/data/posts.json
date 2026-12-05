@@ -1,0 +1,44 @@
+[
+  {
+    "title": "不刷机，让大疆一代 4G 模块在飞牛上跑 VoHive",
+    "url": "https://blog.zkl2333.com/posts/dji-4g-vohive-no-flash/",
+    "date": "2026.07.21",
+    "published_at": "2026-07-21T00:00:00.000Z",
+    "summary": "把原厂 2CA3:4006 的大疆一代 4G 模块接到飞牛 NAS：用运行时驱动绑定接通 QMI，Docker 部署 VoHive，并把新短信转发到 Bark。"
+  },
+  {
+    "title": "不刷机，让大疆一代 4G 模块在 Windows 上收短信、连 4G",
+    "url": "https://blog.zkl2333.com/posts/dji-4g-windows-no-flash/",
+    "date": "2026.07.20",
+    "published_at": "2026-07-20T07:40:00.000Z",
+    "summary": "实测大疆一代 4G 模块：不刷机、不改模块配置，只为两个功能接口手动选择签名驱动，即可在 Windows 查询状态、收发短信和通过中国电信 4G 上网。"
+  },
+  {
+    "title": "AI 让我膨胀之我要画板",
+    "url": "https://blog.zkl2333.com/posts/sleepy-sensor-v1-bringup/",
+    "date": "2026.06.12",
+    "published_at": "2026-06-12T00:00:00.000Z",
+    "summary": "被 AI 惯出来的胆子：第一次自己画板，树莓派 Zero 外形的 ESP32-C3。打样回来无限重启，修了三回——第一回抓了共犯当主犯，第二回发现压根没烧过固件，第三回才是真欠压。最后一颗雷，Claude 排障排到了自己头上。"
+  },
+  {
+    "title": "越来越多的技术债，逼我关掉了自己的 AI 早报工厂",
+    "url": "https://blog.zkl2333.com/posts/ai-daily-shutdown/",
+    "date": "2026.06.04",
+    "published_at": "2026-06-04T00:00:00.000Z",
+    "summary": "我用 hermes 给自己搭了套 AI 早报：几十个源抓进来，自己定规则去重、合并、分级，每早八点半当管家递给我。跑了 52 天还是关了。它不是败给谁，是败给我从一开始就不肯付的那点代价。"
+  },
+  {
+    "title": "好耶~又复活一个吃灰小屏幕",
+    "url": "https://blog.zkl2333.com/posts/eink-cloud-module/",
+    "date": "2026.05.22",
+    "published_at": "2026-05-22T00:00:00.000Z",
+    "summary": "抽屉里又翻出一块吃灰的墨水屏，这次是 ESP32 的云模块，换 ESPHome 玩，接进 Home Assistant 显示天气。前后两个晚上，中间一串坑（代理、欠压回滚、工具链下坏）基本是 Claude 自己 SSH 进服务器趟掉的，我动动嘴就完事。这篇博客也是 AI 写的。"
+  },
+  {
+    "title": "墨水屏时钟没居中，我几乎重写了整个渲染管线",
+    "url": "https://blog.zkl2333.com/posts/eink-render-pure-node/",
+    "date": "2026.05.16",
+    "published_at": "2026-05-16T00:00:00.000Z",
+    "summary": "就因为首页时钟差几像素没居中：两个多小时、一个会话，整个渲染管线从 Python/PIL 几乎重写了一遍，自己编了个 FreeType-WASM，删掉 367 行代码。爱折腾，喜欢这感觉。"
+  }
+]

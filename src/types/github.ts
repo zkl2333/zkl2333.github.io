@@ -25,3 +25,11 @@ export interface ContributionRepo {
     stars: number
     prs: PullRequest[]
 }
+
+export interface BlogPostItem {
+    title: string
+    url: string
+    date: string
+    published_at: string
+    summary: string
+}

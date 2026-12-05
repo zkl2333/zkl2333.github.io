@@ -1,9 +1,18 @@
-import { writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir } from "node:fs/promises";
 import path from "node:path";
+import { FEATURED_REPO_NAMES } from "../src/constants/featured-projects";
 
 const OWNER = "zkl2333";
 const OUT_DIR = path.join(process.cwd(), "public", "data");
 const TOP_COUNT = 6;
+const BLOG_RSS_URL = "https://blog.zkl2333.com/rss.xml";
+
+const SHANGHAI_DATE_FORMATTER = new Intl.DateTimeFormat("zh-CN", {
+  timeZone: "Asia/Shanghai",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
 
 // 用于存储rate limit信息
 let rateLimit: ReturnType<typeof getRateLimitInfo> | undefined;
@@ -65,6 +74,14 @@ interface MetaData {
   };
 }
 
+export interface BlogPostItem {
+  title: string;
+  url: string;
+  date: string;
+  published_at: string;
+  summary: string;
+}
+
 /**
  * 封装 GitHub API 请求，自动处理认证和错误
  */
@@ -110,7 +127,7 @@ async function fetchProjects(): Promise<Project[]> {
   );
 
   const projects = repos
-    .filter((repo) => !repo.archived)
+    .filter((repo) => !repo.archived && !FEATURED_REPO_NAMES.has(repo.name.toLowerCase()))
     .sort((a, b) => b.stargazers_count - a.stargazers_count)
     .slice(0, TOP_COUNT)
     .map((repo) => ({
@@ -204,25 +221,163 @@ async function fetchContributions(): Promise<ContributionRepo[]> {
 }
 
 /**
+ * 解码常见 XML 实体与数字字符实体
+ */
+function decodeXmlEntities(input: string): string {
+  return input
+    .replace(/&#(\d+);/g, (match, dec) => {
+      const code = Number.parseInt(dec, 10);
+      return Number.isInteger(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : match;
+    })
+    .replace(/&#x([0-9a-fA-F]+);/g, (match, hex) => {
+      const code = Number.parseInt(hex, 16);
+      return Number.isInteger(code) && code >= 0 && code <= 0x10ffff
+        ? String.fromCodePoint(code)
+        : match;
+    })
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;|&#39;/g, "'")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+}
+
+/**
+ * 提取 XML 标签内容并兼容 CDATA
+ */
+function extractXmlTag(itemXml: string, tagName: string, stripMarkup = false): string {
+  const match = itemXml.match(new RegExp(`<${tagName}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tagName}>`, "i"));
+  if (!match) return "";
+  const unwrapped = match[1].replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1");
+  const base = stripMarkup ? unwrapped.replace(/<[^>]+>/g, " ") : unwrapped;
+  return decodeXmlEntities(base).trim();
+}
+
+/**
+ * 清理正文摘要为单行纯文本
+ */
+function sanitizeSummary(raw: string): string {
+  return raw.replace(/\s+/g, " ").trim();
+}
+
+/**
+ * 格式化日期为北京时间 YYYY.MM.DD
+ */
+function formatShanghaiDate(date: Date): string {
+  const parts = SHANGHAI_DATE_FORMATTER.formatToParts(date);
+  const year = parts.find((part) => part.type === "year")?.value ?? "";
+  const month = parts.find((part) => part.type === "month")?.value ?? "";
+  const day = parts.find((part) => part.type === "day")?.value ?? "";
+  return `${year}.${month}.${day}`;
+}
+
+/**
+ * 解析博客 RSS XML 并按发布时间降序取最新 TOP_COUNT 篇
+ */
+function parseBlogRss(xml: string): BlogPostItem[] {
+  const itemMatches = Array.from(xml.matchAll(/<item(?:\s[^>]*)?>([\s\S]*?)<\/item>/gi));
+  const parsed: Array<BlogPostItem & { timestamp: number }> = [];
+
+  for (const match of itemMatches) {
+    const itemXml = match[1];
+    const title = extractXmlTag(itemXml, "title").replace(/\s+/g, " ").trim();
+    const url = extractXmlTag(itemXml, "link");
+    const pubDate = extractXmlTag(itemXml, "pubDate");
+    const description = extractXmlTag(itemXml, "description", true);
+    const timestamp = Date.parse(pubDate);
+
+    if (!title || !/^https?:\/\//i.test(url) || !Number.isFinite(timestamp)) {
+      continue;
+    }
+
+    const publishedDate = new Date(timestamp);
+    parsed.push({
+      title,
+      url,
+      date: formatShanghaiDate(publishedDate),
+      published_at: publishedDate.toISOString(),
+      summary: sanitizeSummary(description),
+      timestamp,
+    });
+  }
+
+  return parsed
+    .sort((a, b) => b.timestamp - a.timestamp)
+    .slice(0, TOP_COUNT)
+    .map(({ timestamp: _timestamp, ...post }) => post);
+}
+
+/**
+ * 拉取博客 RSS，网络异常时回退到本地既有 posts.json
+ */
+async function fetchBlogPosts(): Promise<BlogPostItem[]> {
+  console.log(`正在获取博客 RSS (${BLOG_RSS_URL})...`);
+  const postsPath = path.join(OUT_DIR, "posts.json");
+
+  try {
+    const res = await fetch(BLOG_RSS_URL, {
+      headers: {
+        "User-Agent": `${OWNER}-homepage-bot`,
+        "Cache-Control": "no-cache",
+      },
+      signal: AbortSignal.timeout(15000),
+    });
+
+    if (!res.ok) {
+      throw new Error(`${res.status} ${res.statusText}`);
+    }
+
+    const xml = await res.text();
+    const posts = parseBlogRss(xml);
+    if (posts.length === 0) {
+      throw new Error("RSS 未解析出有效文章条目");
+    }
+
+    console.log(`✓ 已获取 ${posts.length} 篇最新博客文章`);
+    return posts;
+  } catch (error) {
+    console.warn("获取博客 RSS 失败，尝试读取本地 posts.json 兜底:", error);
+    try {
+      const cachedRaw = await readFile(postsPath, "utf-8");
+      const cachedPosts = JSON.parse(cachedRaw) as unknown;
+      if (Array.isArray(cachedPosts) && cachedPosts.length > 0) {
+        console.warn(`✓ 已使用本地兜底 posts.json（共 ${cachedPosts.length} 篇）`);
+        return cachedPosts.slice(0, TOP_COUNT) as BlogPostItem[];
+      }
+      throw new Error("本地兜底 posts.json 为空或格式无效");
+    } catch (fallbackError) {
+      throw new Error(
+        `博客 RSS 获取失败且本地无可用兜底数据: ${error instanceof Error ? error.message : String(error)}; fallback=${fallbackError instanceof Error ? fallbackError.message : String(fallbackError)}`
+      );
+    }
+  }
+}
+
+/**
  * 主函数
  */
 async function main() {
   try {
-    console.log("开始获取 GitHub 数据...");
+    console.log("开始获取数据...");
     console.log(`输出目录: ${OUT_DIR}`);
 
     // 创建输出目录
     await mkdir(OUT_DIR, { recursive: true });
 
     // 并行加载所有数据
-    const [projects, contributions] = await Promise.all([
+    const [projects, contributions, posts] = await Promise.all([
       fetchProjects(),
       fetchContributions(),
+      fetchBlogPosts(),
     ]);
 
     // 保存数据到 JSON 文件
     const projectsPath = path.join(OUT_DIR, "projects.json");
     const contributionsPath = path.join(OUT_DIR, "contributions.json");
+    const postsPath = path.join(OUT_DIR, "posts.json");
     const metaPath = path.join(OUT_DIR, "meta.json");
 
     await writeFile(projectsPath, JSON.stringify(projects, null, 2), "utf-8");
@@ -231,6 +386,9 @@ async function main() {
     await writeFile(contributionsPath, JSON.stringify(contributions, null, 2), "utf-8");
     console.log(`✓ 贡献列表已保存到 ${contributionsPath}`);
 
+    await writeFile(postsPath, JSON.stringify(posts, null, 2), "utf-8");
+    console.log(`✓ 博客文章列表已保存到 ${postsPath}`);
+
     await writeFile(metaPath, JSON.stringify({
       generated_at: new Date().toISOString(),
       source: "github-actions",
@@ -238,9 +396,10 @@ async function main() {
     }, null, 2), "utf-8");
     console.log(`✓ 元数据已保存到 ${metaPath}`);
 
-    console.log("\n✅ GitHub 数据获取完成！");
+    console.log("\n✅ 数据获取完成！");
     console.log(`   - ${projects.length} 个项目`);
     console.log(`   - ${contributions.length} 个贡献仓库`);
+    console.log(`   - ${posts.length} 篇博客文章`);
   } catch (error) {
     console.error("\n❌ 数据获取失败:", error);
     process.exit(1);
