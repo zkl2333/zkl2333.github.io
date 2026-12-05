@@ -1,21 +1,21 @@
 {
   "name": "多吃点的小饭桌",
   "short_name": "多吃点",
-  "description": "zkl2333（多吃点）的个人主页，写写前端、折腾点代码，偶尔做些小工具",
-  "start_url": "/",
+  "description": "zkl2333 · 多吃点的个人主页，写前端、造顺手的小工具，也认真记录每一顿好饭。",
+  "start_url": "./",
   "display": "standalone",
-  "background_color": "#F0F2F5",
-  "theme_color": "#ffffff",
+  "background_color": "#F5EDE0",
+  "theme_color": "#F5EDE0",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable any"
