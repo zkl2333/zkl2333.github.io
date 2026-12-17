@@ -1,5 +1,19 @@
 [
   {
+    "title": "AI 写代码越快，这 10 个老掉牙的架构模型反而越管用",
+    "url": "https://blog.zkl2333.com/posts/ai-era-thinking-models/",
+    "date": "2026.12.15",
+    "published_at": "2026-12-15T00:00:00.000Z",
+    "summary": "拉着 AI 写项目久了，常常开头几分钟就跑出界面，迭代几轮代码却粘成一团。顺手把围绕第一性原则常被念叨的 10 个经典架构模型重新理了一遍，剥掉术语外壳，把做减法、防翻车和划边界一次读透。"
+  },
+  {
+    "title": "本来只想做个给自己用的记饭 App，结果一上头训了 3 个模型",
+    "url": "https://blog.zkl2333.com/posts/zhengdian-app/",
+    "date": "2026.12.06",
+    "published_at": "2026-12-06T11:00:00.000Z",
+    "summary": "这几年我的朋友圈只发「整点」两个字。本来给自己搓了个够用的记饭小本子，赶上 Gemini 新模型发布、身边连非程序员朋友都在互相分享自制 App，想着拿出来分享就认真做好点，结果一上头训出了 3 个跑在手机上的视觉小模型。"
+  },
+  {
     "title": "不刷机，让大疆一代 4G 模块在飞牛上跑 VoHive",
     "url": "https://blog.zkl2333.com/posts/dji-4g-vohive-no-flash/",
     "date": "2026.07.21",
@@ -26,19 +40,5 @@
     "date": "2026.06.04",
     "published_at": "2026-06-04T00:00:00.000Z",
     "summary": "我用 hermes 给自己搭了套 AI 早报：几十个源抓进来，自己定规则去重、合并、分级，每早八点半当管家递给我。跑了 52 天还是关了。它不是败给谁，是败给我从一开始就不肯付的那点代价。"
-  },
-  {
-    "title": "好耶~又复活一个吃灰小屏幕",
-    "url": "https://blog.zkl2333.com/posts/eink-cloud-module/",
-    "date": "2026.05.22",
-    "published_at": "2026-05-22T00:00:00.000Z",
-    "summary": "抽屉里又翻出一块吃灰的墨水屏，这次是 ESP32 的云模块，换 ESPHome 玩，接进 Home Assistant 显示天气。前后两个晚上，中间一串坑（代理、欠压回滚、工具链下坏）基本是 Claude 自己 SSH 进服务器趟掉的，我动动嘴就完事。这篇博客也是 AI 写的。"
-  },
-  {
-    "title": "墨水屏时钟没居中，我几乎重写了整个渲染管线",
-    "url": "https://blog.zkl2333.com/posts/eink-render-pure-node/",
-    "date": "2026.05.16",
-    "published_at": "2026-05-16T00:00:00.000Z",
-    "summary": "就因为首页时钟差几像素没居中：两个多小时、一个会话，整个渲染管线从 Python/PIL 几乎重写了一遍，自己编了个 FreeType-WASM，删掉 367 行代码。爱折腾，喜欢这感觉。"
   }
 ]
