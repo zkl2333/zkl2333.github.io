@@ -1,12 +1,5 @@
 [
   {
-    "name": "MR-Extension",
-    "description": "用户在使用 Movie Bot 这款自动化工具时往往需要手动抓包获取 cookies，我开发了这款插件简化了这个流程。",
-    "stargazers_count": 94,
-    "language": "Vue",
-    "html_url": "https://github.com/zkl2333/MR-Extension"
-  },
-  {
     "name": "git-for-windows-zh",
     "description": "Git for Windows 汉化包",
     "stargazers_count": 24,
@@ -19,6 +12,13 @@
     "stargazers_count": 18,
     "language": "JavaScript",
     "html_url": "https://github.com/zkl2333/aida64-to-json"
+  },
+  {
+    "name": "screeps-mobile",
+    "description": "Terminal for Screeps — Native iOS & Android third-party mobile client with offline official room renderer (Expo / React Native)",
+    "stargazers_count": 3,
+    "language": "TypeScript",
+    "html_url": "https://github.com/zkl2333/screeps-mobile"
   },
   {
     "name": "config-updater",
