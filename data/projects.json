@@ -16,7 +16,7 @@
   {
     "name": "screeps-mobile",
     "description": "Terminal for Screeps — Native iOS & Android third-party mobile client with offline official room renderer (Expo / React Native)",
-    "stargazers_count": 3,
+    "stargazers_count": 4,
     "language": "TypeScript",
     "html_url": "https://github.com/zkl2333/screeps-mobile"
   },
