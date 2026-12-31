@@ -9,7 +9,7 @@
   {
     "name": "aida64-to-json",
     "description": "当设置aida64将传感器数据写入注册表时，读取注册表中的传感器参数并格式化",
-    "stargazers_count": 18,
+    "stargazers_count": 17,
     "language": "JavaScript",
     "html_url": "https://github.com/zkl2333/aida64-to-json"
   },
